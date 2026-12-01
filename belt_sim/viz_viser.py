@@ -19,6 +19,7 @@ from . import pick_policies as P
 from . import scenarios as SC
 from . import speed_policies as S
 from .engine import APPROACH, DELIVER, GRASP, Sim
+from .viser_scheme import follow_scheme
 
 PHASE_RGB = {0: (120, 120, 120), APPROACH: (214, 39, 40), GRASP: (255, 127, 14), DELIVER: (44, 160, 44)}
 RAIL_Z = 0.55  # rail and bridge height above the belt
@@ -182,6 +183,7 @@ def serve(scenario_name: str, port: int) -> None:
 
     server = viser.ViserServer(host="127.0.0.1", port=port)
     server.gui.configure_theme(show_logo=False, show_share_button=False, dark_mode=True)
+    follow_scheme(server)  # each tab follows its reader's light/dark scheme
     build(server, sc, runs)
 
     @server.on_client_connect
